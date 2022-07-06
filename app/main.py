@@ -5,7 +5,7 @@ from fastapi_camelcase import CamelModel
 from sqlalchemy import Column, Integer, MetaData, String, Table, text
 from sqlalchemy.orm import Session
 
-from database import SessionLocal, engine
+from .database import SessionLocal, engine
 
 metadata_obj = MetaData()
 
@@ -39,9 +39,9 @@ def get_db() -> Session:
         db.close()
 
 
-@app.get("/")
-async def root():
-    return {"message": "Testing with Database"}
+@app.get("/", response_model=List[User])
+async def root(db: Session = Depends(get_db)):
+    return db.execute("select * from users").all()
 
 
 # You shouldn't have to change any code in this endpoint
