@@ -4,6 +4,9 @@ from httpx import AsyncClient
 from main import app
 
 
+# you shouldn't have to change this test at all
+# once you clear the test database before every 
+# test run, this test will reliably pass
 async def test_create_user():
     async with AsyncClient(app=app, base_url="http://test") as ac:
         response = await ac.post("/users", json={
