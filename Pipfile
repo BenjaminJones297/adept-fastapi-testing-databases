@@ -7,9 +7,14 @@ name = "pypi"
 fastapi = {extras = ["all"], version = "*"}
 uvicorn = {extras = ["standard"], version = "*"}
 fastapi-camelcase = "*"
+sqlalchemy = "*"
+psycopg2 = "*"
+httpx = "*"
 
 [dev-packages]
 autopep8 = "*"
+pytest = "*"
+pytest-asyncio = "*"
 
 [requires]
 python_version = "3"
