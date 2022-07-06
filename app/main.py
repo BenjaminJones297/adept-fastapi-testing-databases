@@ -2,19 +2,20 @@ from typing import List, Optional
 
 from fastapi import Depends, FastAPI
 from fastapi_camelcase import CamelModel
-from sqlalchemy import Column, Integer, String, Table, text
+from sqlalchemy import Column, Integer, MetaData, String, Table, text
 from sqlalchemy.orm import Session
-from sqlalchemy import MetaData
 
 from database import SessionLocal, engine
 
 metadata_obj = MetaData()
 
-user = Table('users', metadata_obj,
-             Column('id', Integer, primary_key=True),
-             Column('name', String(), nullable=False),
-             Column('email', String(), unique=True, nullable=False),
-             )
+user = Table(
+    'users',
+    metadata_obj,
+    Column('id', Integer, primary_key=True),
+    Column('name', String(), nullable=False),
+    Column('email', String(), unique=True, nullable=False),
+)
 metadata_obj.create_all(engine)
 
 app = FastAPI()
@@ -40,13 +41,14 @@ def get_db() -> Session:
 
 @app.get("/")
 async def root():
-    return {"message": "Tomato"}
+    return {"message": "Testing with Database"}
 
 
+# You shouldn't have to change any code in this endpoint
 @app.post("/users", status_code=201, response_model=User)
 async def create_user(user: UserIn, db: Session = Depends(get_db)):
     result = db.execute(
-        text("insert into users (email, name) values (:email, :name) returning *"),
+        "insert into users (email, name) values (:email, :name) returning *",
         user.dict()
     )
     db.commit()
