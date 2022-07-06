@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi_camelcase import CamelModel
 from sqlalchemy import Column, Integer, MetaData, String, Table, text
 from sqlalchemy.orm import Session
@@ -47,9 +47,12 @@ async def root(db: Session = Depends(get_db)):
 # You shouldn't have to change any code in this endpoint
 @app.post("/users", status_code=201, response_model=User)
 async def create_user(user: UserIn, db: Session = Depends(get_db)):
-    result = db.execute(
-        "insert into users (email, name) values (:email, :name) returning *",
-        user.dict()
-    )
-    db.commit()
-    return result.first()
+    try:
+        result = db.execute(
+            "insert into users (email, name) values (:email, :name) returning *",
+            user.dict()
+        )
+        db.commit()
+        return result.first()
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
