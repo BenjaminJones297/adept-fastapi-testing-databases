@@ -4,8 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-fastapi = {extras = ["all"], version = "*"}
-uvicorn = {extras = ["standard"], version = "*"}
+fastapi = "*"
+uvicorn = "*"
 fastapi-camelcase = "*"
 sqlalchemy = "*"
 psycopg2 = "*"
