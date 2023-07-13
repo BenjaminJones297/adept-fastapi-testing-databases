@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi_camelcase import CamelModel
 from sqlalchemy import Column, Integer, MetaData, String, Table, text
@@ -10,11 +8,11 @@ from .database import SessionLocal, engine
 metadata_obj = MetaData()
 
 user = Table(
-    'users',
+    "users",
     metadata_obj,
-    Column('id', Integer, primary_key=True),
-    Column('name', String(), nullable=False),
-    Column('email', String(), unique=True, nullable=False),
+    Column("id", Integer, primary_key=True),
+    Column("name", String(), nullable=False),
+    Column("email", String(), unique=True, nullable=False),
 )
 metadata_obj.create_all(engine)
 
@@ -24,7 +22,6 @@ app = FastAPI()
 class UserIn(CamelModel):
     email: str
     name: str
-    subscribed: Optional[bool] = False
 
 
 class User(UserIn):
@@ -39,9 +36,12 @@ def get_db() -> Session:
         db.close()
 
 
-@app.get("/", response_model=List[User])
+@app.get("/", response_model=list[User])
 async def root(db: Session = Depends(get_db)):
-    return db.execute("select * from users").all()
+    return [
+        {"id": user.id, "name": user.name, "email": user.email}
+        for user in db.execute(text("select * from users")).all()
+    ]
 
 
 # You shouldn't have to change any code in this endpoint
@@ -49,10 +49,11 @@ async def root(db: Session = Depends(get_db)):
 async def create_user(user: UserIn, db: Session = Depends(get_db)):
     try:
         result = db.execute(
-            "insert into users (email, name) values (:email, :name) returning *",
-            user.dict()
+            text("insert into users (email, name) values (:email, :name) returning *"),
+            user.dict(),
         )
         db.commit()
-        return result.first()
+        row = result.first()
+        return {"id": row.id, "name": row.name, "email": row.email}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
