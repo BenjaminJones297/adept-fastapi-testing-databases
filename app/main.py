@@ -39,7 +39,10 @@ def get_db() -> Session:
 @app.get("/", response_model=list[User])
 async def root(db: Session = Depends(get_db)):
     users = db.execute(text("select * from users")).all()
-    return [{"id": user.id, "name": user.name, "email": user.email} for user in users]
+    return [
+        {"id": user.id, "name": user.name, "email": user.email}
+        for user in users
+    ]
 
 
 # You shouldn't have to change any code in this endpoint
