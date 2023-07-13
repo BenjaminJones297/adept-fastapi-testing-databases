@@ -9,7 +9,6 @@ fastapi-camelcase = "*"
 sqlalchemy = "*"
 psycopg2 = "*"
 httpx = "*"
-typing-extensions = "*"
 pydantic = "==1.10.11"
 fastapi = "==0.99.1"
 

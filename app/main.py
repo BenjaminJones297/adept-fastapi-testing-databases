@@ -38,10 +38,8 @@ def get_db() -> Session:
 
 @app.get("/", response_model=list[User])
 async def root(db: Session = Depends(get_db)):
-    return [
-        {"id": user.id, "name": user.name, "email": user.email}
-        for user in db.execute(text("select * from users")).all()
-    ]
+    users = db.execute(text("select * from users")).all()
+    return [{"id": user.id, "name": user.name, "email": user.email} for user in users]
 
 
 # You shouldn't have to change any code in this endpoint
@@ -53,7 +51,7 @@ async def create_user(user: UserIn, db: Session = Depends(get_db)):
             user.dict(),
         )
         db.commit()
-        row = result.first()
-        return {"id": row.id, "name": row.name, "email": row.email}
+        user = result.first()
+        return {"id": user.id, "name": user.name, "email": user.email}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
