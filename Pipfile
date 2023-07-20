@@ -4,14 +4,14 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-fastapi = "*"
 uvicorn = "*"
 fastapi-camelcase = "*"
 sqlalchemy = "*"
 psycopg2 = "*"
 httpx = "*"
 typing-extensions = "*"
-pydantic = "==1.*"
+pydantic = "==1.10.11"
+fastapi = "==0.99.1"
 
 [dev-packages]
 autopep8 = "*"
