@@ -1,1 +1,1 @@
-# ADEPT 2022 Testing with Databases
+# ADEPT Testing with Databases
