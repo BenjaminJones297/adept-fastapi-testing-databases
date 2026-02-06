@@ -7,15 +7,20 @@ name = "pypi"
 uvicorn = "*"
 fastapi-camelcase = "*"
 sqlalchemy = "*"
-psycopg2 = "*"
 httpx = "*"
 fastapi = "*"
+psycopg2 = "*"
+psycopg2-binary = "*"
+python-dotenv = "*"
+pytest = "*"
+pydantic-settings = "*"
 
 [dev-packages]
 autopep8 = "*"
 pytest = "*"
 pytest-asyncio = "*"
 ruff = "*"
+python-dotenv = "*"
 
 [requires]
-python_version = "3.11"
+python_version = "3.13"

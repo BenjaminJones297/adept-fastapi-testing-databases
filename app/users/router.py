@@ -2,7 +2,8 @@ from fastapi import APIRouter, HTTPException, Depends
 from fastapi_camelcase import CamelModel
 from sqlalchemy import Column, Integer, MetaData, String, Table, text
 from sqlalchemy.orm import Session
-
+import logging
+logger = logging.getLogger(__name__)
 from app.core.database import create_database_session, Base
 
 router = APIRouter()
@@ -29,7 +30,9 @@ class User(UserCreate):
 
 @router.get("/", response_model=list[User])
 async def list_users(session: Session = Depends(create_database_session)):
+    logger.info("Listing users")
     users = session.execute(text("select * from users")).all()
+    logger.debug("Found %s users", users)
     return [{"id": user.id, "name": user.name, "email": user.email} for user in users]
 
 

@@ -5,3 +5,5 @@ __pytest_cache__
 .idea/
 junk.*
 .vscode
+.env
+.env.test

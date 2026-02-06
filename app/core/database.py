@@ -1,11 +1,13 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session, declarative_base
 from typing import Generator
+import os
 
 
 # TODO: this is problematic because it will have to be different
 # when you run in tests, development and production
-SQLALCHEMY_DATABASE_URL = "postgresql://localhost/users_service_dev"
+SQLALCHEMY_DATABASE_URL = os.environ.get("DATABASE_URL") #, "postgresql://967512@localhost:5432/users_service_dev")
+# SQLALCHEMY_DATABASE_URL = "postgresql://967512@localhost:5432/users_service_dev"
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

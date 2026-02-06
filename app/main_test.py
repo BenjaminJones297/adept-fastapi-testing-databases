@@ -11,7 +11,7 @@ async def test_create_user():
         transport=ASGITransport(app=app), base_url="http://test"
     ) as client:
         response = await client.post(
-            "/users/", json={"email": "user@example.com", "name": "Example User"}
+            "/users/", json={"email": "user2@example.com", "name": "Example User2"}
         )
 
     assert response.status_code == 201

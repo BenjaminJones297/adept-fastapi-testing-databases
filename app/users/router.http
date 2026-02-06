@@ -6,3 +6,8 @@ Content-Type: application/json
     "email": "user3@example.com",
     "name": "Some user"
 }
+
+###
+
+GET http://localhost:8000/users
+Accept: application/json
